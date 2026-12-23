@@ -9,7 +9,7 @@ p,li{color:#d6dcda}a{color:#ffae5c}.meta{color:#9ca6a3;font-size:.9rem}
 </style></head><body><main>
 
 <h1>Talkie Radio privacy policy</h1>
-<p class="meta">Talkie Communications &middot; Last updated: November 24, 2026</p>
+<p class="meta">Talkie Communications &middot; Last updated: December 23, 2026</p>
 <p class="meta"><a href="guide.html">User guide and FAQ</a></p>
 
 <p>Talkie Radio is a push-to-talk radio app from Talkie Communications for teams such as security guards. This page
@@ -17,11 +17,15 @@ explains what the app does with information. In short: there is no account and n
 locations are encrypted on your phone before they leave it, so nobody outside your group - including Talkie
 Communications - can read them.</p>
 
+<p><b>This page describes version 5.0.</b> Until you update, version 4.3 and older differ in three ways: they can share
+your location while the app is closed (if you switched that on), you join with a group name and password, and private
+messages use the same key as the group.</p>
+
 <h2>How the app works</h2>
-<p>You join a group by typing a group name and a group password (or by opening an invite from a member). Everyone who uses
-the same name and password is in the same group. Your phone turns the name and password into an encryption key (AES-256)
-and a random-looking group address. Voice, texts, photos, alerts, locations and check-ins are encrypted on your phone with
-that key and passed to the other phones in the group:</p>
+<p>You create a group (a channel) by giving it a name. Your phone then makes a random encryption key (AES-256) for it.
+Others join with a QR code, a link or a word code from a member, or with "Join nearby" next to a member's phone. A group
+from an older version can still be joined with its name and password. Voice, texts, photos, alerts and locations are
+encrypted on your phone and passed to the other phones in the group:</p>
 <ul>
 <li><b>Through Talkie's message server</b> (<code>radio.talkiefiber.com</code>), operated by Talkie Communications. It
 only passes the encrypted data on; it cannot read it.</li>
@@ -37,13 +41,11 @@ them. A nearby phone that has internet carries them on to the rest of the group.
 <li><b>Voice messages and private calls</b>, recorded from the microphone only while you hold the talk button (or press
 a talk key), during a private call, during an emergency, or during the radio check you start yourself.</li>
 <li><b>Texts and photos</b> you choose to send. Photos come from the camera or gallery only when you pick them.</li>
-<li><b>Location.</b> If you allow it, the app shares this phone's location with the members of your group: it shows you
-on their team map (updated about every 15 minutes) and is sent with an emergency alert so they can find you. This
-continues <b>even when the app is closed or not in use</b>, while "Share my location with my group" is on. While it is
-shared in the background, the radio's notification says "Talkie Radio is on &middot; sharing your location" and has a
-<b>Stop sharing location</b> button. The app explains this and asks before Android's permission prompt. You can switch it
-off any time from the notification, in Settings &gt; "Share my location with my group", or in Android's settings. The
-location is encrypted for your group like any other message.</li>
+<li><b>Location.</b> Your position is shared while Talkie Radio is open on your screen, and with your own SOS. The app
+does not use background location. Members of your group see you on their team map (updated about every 15 minutes), and
+an SOS carries your position so they can find you; during your own SOS a notice says "Your SOS is sharing your location".
+The app asks before Android's permission prompt. You can switch ordinary sharing off any time in Settings &gt; "Share my
+location with my channel", or in Android's settings. The location is encrypted for your group like any other message.</li>
 <li><b>Online status</b> (online, offline, app version) so your group can see who is on the radio.</li>
 <li><b>Delivery receipts</b>: the phones that received a message tell the sender so.</li>
 <li><b>Device registration.</b> The first time your phone connects to Talkie's server it creates its own device key and
@@ -53,28 +55,37 @@ a company remove a lost or stolen phone. <b>Only if you agree</b> (a notice in t
 Settings &gt; "Phone registration"), the registration also includes your name in the app and the phone's make, model,
 Android version and app version, so your company can tell its phones apart. The app does not read or send the Android ID,
 IMEI, phone number or any other hardware identifier.</li>
+<li><b>Usage statistics (Applies from version 5.0).</b> So Talkie can see whether the service is being used, the server counts, per device ID and
+per day: how often it connected, how many minutes it stayed connected, how many times it talked and for how many
+seconds, and which groups it was in (stored only as a scrambled code, never the group's name or password). If you
+agreed to "Phone registration", Talkie's staff see the phone model and app version from it next to these counts. Talks are
+counted from the size and timing of the encrypted packets the server already passes on - the server cannot
+hear, open or read what was said, written or sent. These counts are kept for 90 days and then deleted
+automatically, or at once when you remove the device from Talkie's server. Only Talkie's own staff can see them; they are
+never shared or sold and are not used for advertising.</li>
 </ul>
 
 <h2>What is stored, and where</h2>
 <ul>
-<li><b>On your phone:</b> your name, your groups and their passwords, settings, and History (messages sent and received:
-voice messages are deleted automatically after 48 hours; texts and photos are kept for up to 90 days or 500 messages,
-whichever comes first). Uninstalling the app deletes them. Android backup is switched off for this app, so they are not
+<li><b>On your phone:</b> your name, your groups and their keys, settings, and History (messages sent and received:
+voice messages are deleted automatically after 48 hours; texts and photos are kept for up to 90 days,
+or until History is full). Uninstalling the app deletes them. Android backup is switched off for this app, so they are not
 copied to a cloud backup.</li>
-<li><b>On Talkie's server:</b> only the device registration described above. The server does not keep your voice, texts,
-photos or locations; it passes them on encrypted and cannot read them. A registration that is not used for 60 days is
-deleted automatically.</li>
+<li><b>On Talkie's server:</b> the device registration and the usage counts described above (90 days). Talkie's server can
+also briefly hold encrypted messages it cannot read (about 1 hour, for radios that were offline), and an encrypted copy
+of an invite you make (up to 24 hours). It does not keep your voice, texts, photos or locations in any form it can read.
+Phones also report, without saying which phone it was, how often a backup relay was used; only daily totals are kept, for
+30 days. A registration that is not used for 60 days is deleted automatically.</li>
 <li><b>Other phones in your group</b> receive what you send and keep it in their own History on their phone.</li>
 </ul>
 
-<h2>Invites (QR code and text link)</h2>
-<p>Any member of a group can make an invite: a QR code or a link that contains the group name and group password, so
-someone can join without typing them. You choose who you show or send it to. The invite part of the link comes after
-the "#", which browsers never send to this website; the <a href="join.html">join page</a> only hands it to the app on
-your phone. An invite stops working in the app after 24 hours, but anyone who has it knows the group password: to cut
-off access, change the group password. When someone makes or uses an invite, the app tells the other members of that
-group (who made it, who joined, and when), encrypted like any other group message, and each phone keeps that access log
-on the phone.</p>
+<h2>Invites (QR code, link and word code)</h2>
+<p>A member can invite someone with a QR code, a link or a word code. You choose who you show or send it to. The code in a
+link comes after the "#", which browsers never send to this website; the <a href="join.html">join page</a> only hands it
+to the app on your phone. Talkie's server keeps an encrypted copy of the invite until it expires (at most 24 hours); it
+never gets the code or the key, so it cannot open it. Anyone who has a working invite can join, so share it only with your
+team. When someone makes or uses an invite, the app tells the other members of that group (who made it, who joined, and
+when), encrypted like any other group message, and each phone keeps that access log on the phone.</p>
 
 <h2>Relays</h2>
 <p>When Talkie's server can't be reached, the app uses public MQTT relays as backups: EMQX (<code>broker.emqx.io</code>)
@@ -92,13 +103,21 @@ group members' locations are drawn on your phone; they are not sent to the map s
 <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap privacy policy</a>,
 <a href="https://carto.com/privacy">CARTO privacy policy</a>.</p>
 
+<h2>Other services</h2>
+<p>Other services the app uses (map tiles and the one-time speech model download) may be outside the United States. They
+never receive your messages, voice or location. The speech model, which turns voice messages into text on your phone, is
+downloaded from GitHub and Hugging Face; like any download, they see your IP address.
+<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy
+statement</a>, <a href="https://huggingface.co/privacy">Hugging Face privacy policy</a>.</p>
+
 <h2>Permissions</h2>
 <ul>
 <li><b>Microphone</b>: to talk. Only records while you talk, in a call, in an emergency or in the radio check.</li>
+<li><b>Camera</b>: to scan a QR code and to take a photo you choose to send (optional).</li>
 <li><b>Location</b>: to share your position with your group, as described above (optional). On Android 12 it is also
 needed by Android to find nearby phones for the mesh.</li>
 <li><b>Notifications</b>: to tell you about messages, calls and emergencies when the app is not on screen, and to show
-that location sharing is on.</li>
+that Talkie Radio is active.</li>
 <li><b>Nearby devices (Bluetooth and Wi-Fi)</b>: to use a Bluetooth headset's microphone and button, and to link with
 nearby Talkie Radio phones for the mesh. The app explains this before Android asks.</li>
 <li><b>Run in the background, start after a restart, and ignore battery optimisation</b>: so the radio keeps
@@ -106,6 +125,8 @@ receiving while the screen is off, like a two-way radio. The app asks for the ba
 why.</li>
 <li><b>Full-screen alerts</b>: to show an emergency or an incoming call over the lock screen. If you don't allow it, they
 appear as normal notifications.</li>
+<li><b>Display over other apps</b> (optional): during your own emergency, the app can bring its screen back if you allowed
+"Display over other apps". It never draws over other apps.</li>
 </ul>
 
 <h2>What the app does not do</h2>
@@ -117,18 +138,24 @@ appear as normal notifications.</li>
 </ul>
 
 <h2>Security</h2>
-<p>Messages are encrypted with AES-256-GCM using a key made from the group name and password, and each message
-carries its send time so an old recorded message cannot be replayed. Connections to Talkie's server use TLS. Anyone who
-knows the group name and password can join the group, so choose a long password and share it only with your team.
-Messages marked "private" are encrypted with the same group key: they are only shown to the person you send them to, but
-another member of the same group with a modified app could read them.</p>
+<p>Messages are encrypted with AES-256-GCM. Each group has its own random key, and each message carries its send time so an
+old recorded message cannot be replayed. Private messages are sealed to the one person they are for; other members of the
+group cannot read them. Connections to Talkie's server use TLS. If you still use an older group with a name and password,
+anyone who knows them can join it, so choose a long password and share it only with your team.</p>
+<p>If a phone is lost, a member can lock it out: the group changes to new encryption keys, so the lost phone cannot hear or
+read new messages.</p>
+
+<h2>Voice messages as text</h2>
+<p>On phones that can do it, voice messages are turned into text on the phone itself. The text of a group message may be
+shared with your group, encrypted like any other message; the text of a private message stays on your phone. Talkie's
+server never hears, reads, records or transcribes your messages.</p>
 
 <h2>Children</h2>
 <p>The app is a work tool for teams. It is not directed at children.</p>
 
 <h2>Deleting your information</h2>
 <ul>
-<li><b>On your phone:</b> delete the app, or remove a group in the app, to delete what the app keeps on the phone.
+<li><b>On your phone:</b> delete the app, or leave a group in the app, to delete what the app keeps on the phone.
 Messages already delivered to other phones stay in their History until they delete them, or until 48 hours pass for voice
 messages and 90 days for texts and photos.</li>
 <li><b>On Talkie's server:</b> in the app, open Settings &gt; <b>Remove this device from Talkie's server</b>. The device
