@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>Join a Talkie Radio group</title>
+<title>Join a Talkie Radio channel</title>
 <style>
   :root { --bg:#0b0c0e; --card:#16181c; --text:#f1f1f3; --muted:#a8acb6; --accent:#ff7a1a; }
   * { box-sizing: border-box; }
@@ -24,44 +24,71 @@
 </head>
 <body>
 <main>
-  <h1>Join a Talkie Radio group</h1>
-  <p id="intro">Someone invited you to their push-to-talk group.</p>
+  <h1>Join a Talkie Radio channel</h1>
+  <p id="intro">Someone invited you to their push-to-talk channel.</p>
 
   <div class="card" id="ok" hidden>
-    <a class="btn" id="open" href="#">Open in Talkie Radio</a>
-    <p style="margin:4px 0 12px">Tap the button to open the invite in the app.</p>
+    <ol style="margin:0 0 12px">
+      <li>Install Talkie Radio on your Android phone, if you don't have it yet.</li>
+      <li>Tap <b>Copy invite link</b> below.</li>
+      <li>Open Talkie Radio, tap <b>Have an invite?</b> and paste the link.</li>
+    </ol>
+    <button class="btn" id="copy" type="button">Copy invite link</button>
     <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.talkie.radio">Get Talkie Radio on Google Play</a>
-    <button class="btn alt" id="copy" type="button">Copy invite link</button>
-    <p style="margin:12px 0 0">Don't have the app yet? Install it, then open this link again.
-    If the app doesn't open, copy the link and paste it in Talkie Radio ("Have an invite link? Paste it here").</p>
+    <p style="margin:12px 0 0">The link holds a short-lived invite code (not a password). Anyone with the code can
+    use it to join until it ends, and your clipboard may sync it to your other devices.</p>
+    <p style="margin:12px 0 0">Already on another channel? In the app, add a channel and choose <b>Join with an invite</b>.</p>
+  </div>
+
+  <div class="card" id="old" hidden>
+    <p class="bad">This is an old invite link. Ask for a new one.</p>
   </div>
 
   <div class="card" id="nope" hidden>
     <p class="bad">This invite link is incomplete. Ask for a new invite, or open the whole link from the message.</p>
   </div>
 
-  <small>The invite code stays on your phone: it is after the "#" in the link, which browsers never send to this website.
+  <small>This website does not receive the invite code: it is after the "#" in the link, which browsers never send to a website.
   Talkie Radio by Talkie Communications · <a href="./" style="color:var(--muted)">Privacy policy</a></small>
 </main>
 <script>
 (function () {
-  var m = location.hash.match(/(?:^#|&)j=([A-Za-z0-9_-]{20,1200})/);
-  if (!m) { document.getElementById("nope").hidden = false; return; }
-  var code = m[1];
-  // keep the invite (it contains the group password) out of the browser history
-  try { history.replaceState(null, "", location.pathname); } catch (e) {}
-  var link = location.origin + location.pathname + "#j=" + code;
-  var play = "https://play.google.com/store/apps/details?id=com.talkie.radio";
-  var isAndroid = /Android/i.test(navigator.userAgent);
-  var intentUrl = "intent://join/" + code + "#Intent;scheme=talkieradio;package=com.talkie.radio;S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
-  var open = document.getElementById("open");
-  open.href = isAndroid ? intentUrl : "talkieradio://join/" + code;
-  document.getElementById("ok").hidden = false;
-  document.getElementById("copy").onclick = function () {
-    var btn = document.getElementById("copy");
-    var fail = function () { btn.textContent = "Copy failed: open the link from the message again"; };
-    if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { btn.textContent = "Copied"; }, fail); else fail();
+  var ok = document.getElementById("ok"), nope = document.getElementById("nope");
+  var copy = document.getElementById("copy"), old = document.getElementById("old");
+  var link = null;
+  copy.onclick = function () {
+    var mine = link;
+    var fail = function () { if (link === mine) copy.textContent = "Copy failed: open the link from the message again"; };
+    if (!mine) return fail();
+    if (navigator.clipboard) navigator.clipboard.writeText(mine).then(function () { if (link === mine) copy.textContent = "Copied"; }, fail); else fail();
   };
+  function show() {
+    var hash = location.hash;
+    // clear every control from a previous invite first (a fragment-only navigation can bring a new one)
+    link = null;
+    copy.textContent = "Copy invite link"; ok.hidden = true; nope.hidden = true; old.hidden = true;
+    if (!hash || hash === "#") { nope.hidden = false; return; }
+    // keep the invite out of the browser history - before checking it, so a damaged link is scrubbed too. If the browser
+    // refuses, do not show the invite at all.
+    try { history.replaceState(null, "", location.pathname); } catch (e) { nope.hidden = false; return; }
+    // ONE parse rule, the same as the app - the invite fields ("c=" / "j=") are COUNTED before any is used.
+    // Exactly one valid "c=" field -> Copy. Two or more invite fields (the same one twice, or "c" and "j" mixed) are
+    // refused: the page never picks one of several invites for the person.
+    var fields = hash.slice(1).split("&").filter(function (p) { return /^[cj]=/.test(p); });
+    if (fields.length !== 1) { nope.hidden = false; return; }
+    // An old "#j=" link carries the group password - the app never makes them now. No Copy: never hand
+    // the password on (clipboard sync, other apps).
+    if (fields[0].charAt(0) === "j") { old.hidden = false; return; }
+    // "c=<5 words>" - a short-lived word code. Strict, like the app: the value is the whole field (ends at "&" or the end).
+    var m = fields[0].match(/^c=([A-Za-z]{1,16}(?:-[A-Za-z]{1,16}){4})$/);
+    if (!m) { nope.hidden = false; return; }
+    var code = m[1].toLowerCase();
+    link = location.origin + location.pathname + "#c=" + code;
+    ok.hidden = false;
+    // 5.0 takes an invite by paste only: no app link and no talkieradio:// link, which another app could claim.
+  }
+  window.addEventListener("hashchange", show);
+  show();
 })();
 </script>
 </body>
